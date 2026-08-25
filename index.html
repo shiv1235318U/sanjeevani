@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanjeevani Healthcare</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">✚</div>
+            <div>
+                <h2>Sanjeevani</h2>
+                <span>Healthcare</span>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard" onclick="openPage('dashboard')">
+                <span>⌂</span><b>Dashboard</b>
+            </button>
+            <button class="nav-link" data-page="doctors" onclick="openPage('doctors')">
+                <span>👨‍⚕️</span><b>Doctors</b>
+            </button>
+            <button class="nav-link" data-page="services" onclick="openPage('services')">
+                <span>♡</span><b>Services</b>
+            </button>
+            <button class="nav-link" data-page="medicines" onclick="openPage('medicines')">
+                <span>💊</span><b>Medicines</b>
+            </button>
+            <button class="nav-link" data-page="appointments" onclick="openPage('appointments')">
+                <span>▣</span><b>Appointments</b>
+            </button>
+            <button class="nav-link" data-page="about" onclick="openPage('about')">
+                <span>ℹ️</span><b>About</b>
+            </button>
+        </nav>
+
+        <div class="sidebar-help">
+            <div class="help-icon">?</div>
+            <strong>Need Help?</strong>
+            <p>Our support team is available for assistance.</p>
+            <button class="contact-support-btn" onclick="showEmergencyContacts()">📞 Contact Support</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="header">
+            <button class="menu-button" onclick="toggleSidebar()">☰</button>
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="globalSearch" placeholder="Search doctors, medicines..." />
+            </div>
+            <div class="header-right">
+                <button class="notification" onclick="showToast('No new notifications')">🔔</button>
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <div class="profile-text">
+                        <strong>Welcome</strong>
+                        <span>Patient</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <section class="page active-page" id="page-dashboard">
+                <div class="welcome-card">
+                    <div class="welcome-text">
+                        <small>YOUR HEALTH, OUR PRIORITY</small>
+                        <h1>Welcome to <span>Sanjeevani</span></h1>
+                        <p>Manage your healthcare, find doctors, book appointments and shop healthcare essentials — all from one place.</p>
+                        <div class="welcome-buttons">
+                            <button class="primary-button" onclick="openPage('doctors')">Find a Doctor →</button>
+                            <button class="secondary-button" onclick="openPage('medicines')">Shop Medicines</button>
+                        </div>
+                    </div>
+                    <div class="health-logo">✚</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">✓</div>
+                        <div>
+                            <small>Appointments</small>
+                            <strong id="appointment-count">0 Upcoming</strong>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">💊</div>
+                        <div>
+                            <small>Orders</small>
+                            <strong id="order-count">0 Active</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-title">
+                    <small>QUICK ACCESS</small>
+                    <h2>Healthcare Services</h2>
+                </div>
+                <div class="quick-grid">
+                    <div class="quick-card" onclick="openPage('doctors')">
+                        <div>👨‍⚕️</div>
+                        <h3>Find a Doctor</h3>
+                        <p>Find specialists and book appointments.</p>
+                    </div>
+                    <div class="quick-card" onclick="openPage('medicines')">
+                        <div>💊</div>
+                        <h3>Medicine Store</h3>
+                        <p>Shop healthcare essentials.</p>
+                    </div>
+                    <div class="quick-card" onclick="openPage('services')">
+                        <div>🩺</div>
+                        <h3>Healthcare Services</h3>
+                        <p>Explore healthcare services.</p>
+                    </div>
+                    <div class="quick-card" onclick="openPage('appointments')">
+                        <div>📅</div>
+                        <h3>Appointments</h3>
+                        <p>Manage your appointments.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-doctors">
+                <div class="page-heading">
+                    <small>OUR SPECIALISTS</small>
+                    <h1>Find a Doctor</h1>
+                    <p>Choose a healthcare professional according to your needs.</p>
+                </div>
+                <div class="doctor-grid" id="doctor-grid">
+                </div>
+            </section>
+
+            <section class="page" id="page-services">
+                <div class="page-heading">
+                    <small>HEALTHCARE SERVICES</small>
+                    <h1>Our Services</h1>
+                    <p>Everything you need for better healthcare.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card consultation-service" onclick="openServicePanel('consultation')">
+                        <div class="service-icon">🩺</div>
+                        <h2>Online Consultation</h2>
+                        <p>Connect with an available doctor online and book an hourly consultation for today.</p>
+                        <button onclick="event.stopPropagation();openServicePanel('consultation')">View Service →</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-medicines">
+                <div class="page-heading medicine-heading">
+                    <div>
+                        <small>SANJEEVANI HEALTHCARE STORE</small>
+                        <h1>Medicines & Essentials</h1>
+                        <p>Shop healthcare essentials from Sanjeevani.</p>
+                    </div>
+                    <button class="cart-button" onclick="openCart()">🛒 Cart <span id="cart-count">0</span></button>
+                </div>
+                <div class="medicine-search">
+                    <span>⌕</span>
+                    <input type="text" id="medicine-search" placeholder="Search medicines..." oninput="searchMedicines()" />
+                </div>
+                <div class="medicine-categories">
+                    <button class="category active" onclick="filterMedicines('all',this)">All</button>
+                    <button class="category" onclick="filterMedicines('medicine',this)">Medicines</button>
+                    <button class="category" onclick="filterMedicines('wellness',this)">Wellness</button>
+                    <button class="category" onclick="filterMedicines('care',this)">Healthcare</button>
+                </div>
+                <div class="medicine-grid">
+                    <div class="medicine-card" data-category="medicine" data-name="paracetamol">
+                        <div class="product-image blue-bg">💊</div>
+                        <div class="product-info">
+                            <small>MEDICINE</small>
+                            <h3>Paracetamol Tablets</h3>
+                            <p>Common pain and fever relief.</p>
+                            <div class="product-bottom">
+                                <strong>₹45</strong>
+                                <button onclick="addToCart('Paracetamol Tablets',45)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="medicine-card" data-category="wellness" data-name="vitamin c">
+                        <div class="product-image orange-bg">🍊</div>
+                        <div class="product-info">
+                            <small>WELLNESS</small>
+                            <h3>Vitamin C Tablets</h3>
+                            <p>Daily nutritional supplement.</p>
+                            <div class="product-bottom">
+                                <strong>₹120</strong>
+                                <button onclick="addToCart('Vitamin C Tablets',120)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="medicine-card" data-category="care" data-name="thermometer">
+                        <div class="product-image green-bg">🌡️</div>
+                        <div class="product-info">
+                            <small>HEALTHCARE</small>
+                            <h3>Digital Thermometer</h3>
+                            <p>Easy temperature monitoring.</p>
+                            <div class="product-bottom">
+                                <strong>₹199</strong>
+                                <button onclick="addToCart('Digital Thermometer',199)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="medicine-card" data-category="care" data-name="first aid">
+                        <div class="product-image red-bg">🩹</div>
+                        <div class="product-info">
+                            <small>HEALTHCARE</small>
+                            <h3>First Aid Kit</h3>
+                            <p>Basic first aid essentials.</p>
+                            <div class="product-bottom">
+                                <strong>₹299</strong>
+                                <button onclick="addToCart('First Aid Kit',299)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="medicine-card" data-category="wellness" data-name="oral rehydration">
+                        <div class="product-image purple-bg">💧</div>
+                        <div class="product-info">
+                            <small>WELLNESS</small>
+                            <h3>Oral Rehydration Salts</h3>
+                            <p>Helps replace fluids and electrolytes.</p>
+                            <div class="product-bottom">
+                                <strong>₹80</strong>
+                                <button onclick="addToCart('Oral Rehydration Salts',80)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="medicine-card" data-category="care" data-name="face mask">
+                        <div class="product-image cyan-bg">😷</div>
+                        <div class="product-info">
+                            <small>HEALTHCARE</small>
+                            <h3>Face Mask Pack</h3>
+                            <p>Disposable protective masks.</p>
+                            <div class="product-bottom">
+                                <strong>₹99</strong>
+                                <button onclick="addToCart('Face Mask Pack',99)">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="page-appointments">
+                <div class="page-heading">
+                    <small>YOUR HEALTHCARE</small>
+                    <h1>Appointments</h1>
+                    <p>View and manage your upcoming appointments.</p>
+                </div>
+                <div class="appointment-list" id="appointment-list">
+                </div>
+                <div class="no-appointments" id="no-appointments">
+                    <div>📅</div>
+                    <h2>No upcoming appointments</h2>
+                    <p>You currently don't have any upcoming appointments.</p>
+                    <button onclick="openPage('doctors')">Find a Doctor →</button>
+                </div>
+                <div class="new-appointment">
+                    <h2>Need another appointment?</h2>
+                    <p>Find a doctor and schedule a new appointment.</p>
+                    <button onclick="openPage('doctors')">Find a Doctor →</button>
+                </div>
+            </section>
+
+            <section class="page" id="page-about">
+                <div class="page-heading">
+                    <small>KNOW US BETTER</small>
+                    <h1>About Sanjeevani Healthcare</h1>
+                    <p>Your trusted partner in health and wellness.</p>
+                </div>
+                
+                <div class="about-container">
+                    <div class="about-hero">
+                        <div class="about-hero-icon">✚</div>
+                        <div class="about-hero-content">
+                            <h2>Committed to Your Health</h2>
+                            <p>Sanjeevani Healthcare is a modern healthcare platform designed to make quality healthcare accessible, affordable, and convenient for everyone.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <div class="about-card-icon">🎯</div>
+                            <h3>Our Mission</h3>
+                            <p>To provide comprehensive, patient-centric healthcare solutions that empower individuals to take control of their health and well-being.</p>
+                        </div>
+                        <div class="about-card">
+                            <div class="about-card-icon">👁️</div>
+                            <h3>Our Vision</h3>
+                            <p>To create a healthier world where quality healthcare is accessible to all, bridging the gap between patients and healthcare providers.</p>
+                        </div>
+                        <div class="about-card">
+                            <div class="about-card-icon">❤️</div>
+                            <h3>Our Values</h3>
+                            <p>We believe in compassion, integrity, innovation, and excellence in everything we do for our patients and community.</p>
+                        </div>
+                        <div class="about-card">
+                            <div class="about-card-icon">🤝</div>
+                            <h3>Why Choose Us</h3>
+                            <p>Expert doctors, comprehensive services, quality medicines, and a seamless digital experience — all under one roof.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="about-stat-item">
+                            <strong>50+</strong>
+                            <span>Expert Doctors</span>
+                        </div>
+                        <div class="about-stat-item">
+                            <strong>10K+</strong>
+                            <span>Happy Patients</span>
+                        </div>
+                        <div class="about-stat-item">
+                            <strong>24/7</strong>
+                            <span>Support Available</span>
+                        </div>
+                        <div class="about-stat-item">
+                            <strong>100%</strong>
+                            <span>Quality Guaranteed</span>
+                        </div>
+                    </div>
+
+                    <div class="about-features">
+                        <h2>What Makes Us Different</h2>
+                        <div class="about-features-grid">
+                            <div class="about-feature">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Easy Booking</h4>
+                                    <p>Book appointments with top doctors in just a few clicks.</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Online Consultations</h4>
+                                    <p>Connect with doctors from the comfort of your home.</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Quality Medicines</h4>
+                                    <p>Get authentic medicines and healthcare essentials delivered.</p>
+                                </div>
+                            </div>
+                            <div class="about-feature">
+                                <span>✓</span>
+                                <div>
+                                    <h4>Secure & Private</h4>
+                                    <p>Your health data is protected with the highest security standards.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="booking-overlay" id="booking-overlay" onclick="closeBooking()"></div>
+    <div class="booking-modal" id="booking-modal">
+        <div class="booking-header">
+            <div>
+                <small>BOOK APPOINTMENT</small>
+                <h2 id="booking-doctor">Doctor</h2>
+                <p id="booking-specialty">Specialty</p>
+            </div>
+            <button onclick="closeBooking()">×</button>
+        </div>
+        <div class="booking-body">
+            <h3>Select a date</h3>
+            <p class="booking-note">Choose tomorrow or any of the next available days.</p>
+            <div class="date-selector" id="date-selector"></div>
+
+            <div class="availability-title">
+                <div>
+                    <h3>Available time</h3>
+                    <p id="selected-date-label">Select a date</p>
+                </div>
+                <span class="availability-badge">Available</span>
+            </div>
+            <div class="time-grid" id="time-grid"></div>
+
+            <div class="booking-summary" id="booking-summary">
+                <span>Selected slot</span>
+                <strong id="booking-selected-slot">Choose a date and time</strong>
+            </div>
+
+            <button class="confirm-booking" id="confirm-booking" onclick="confirmBooking()" disabled>
+                Confirm Appointment →
+            </button>
+        </div>
+    </div>
+
+    <div class="service-overlay" id="service-overlay" onclick="closeServicePanel()"></div>
+    <aside class="service-panel" id="service-panel">
+        <div class="service-panel-header">
+            <div>
+                <small id="service-panel-category">HEALTHCARE SERVICE</small>
+                <h2 id="service-panel-title">Service</h2>
+            </div>
+            <button onclick="closeServicePanel()">×</button>
+        </div>
+        <div class="service-panel-content">
+            <div class="service-panel-icon" id="service-panel-icon">🩺</div>
+            <p class="service-panel-description" id="service-panel-description"></p>
+            <h3>What you get</h3>
+            <div class="service-features" id="service-features"></div>
+            <div class="service-panel-info">
+                <div>
+                    <small>Availability</small>
+                    <strong>24/7</strong>
+                </div>
+                <div>
+                    <small>Support</small>
+                    <strong>Sanjeevani</strong>
+                </div>
+            </div>
+            <button class="service-action-button" id="service-action-button" onclick="serviceAction()">
+                Start Consultation →
+            </button>
+        </div>
+    </aside>
+
+    <div class="consult-overlay" id="consult-overlay" onclick="closeConsultation()"></div>
+    <div class="consult-modal" id="consult-modal">
+        <div class="consult-header">
+            <div>
+                <small>ONLINE CONSULTATION • TODAY</small>
+                <h2>Choose a Doctor</h2>
+                <p>Only doctors currently available today are shown.</p>
+            </div>
+            <button onclick="closeConsultation()">×</button>
+        </div>
+        <div class="consult-body">
+            <div class="doctor-consult-list" id="doctor-consult-list"></div>
+
+            <div class="consult-step hidden" id="consult-time-step">
+                <div class="selected-doctor" id="selected-consult-doctor"></div>
+                <div class="consult-section-title">
+                    <div>
+                        <h3>Choose an hourly slot</h3>
+                        <p>Appointments are available only for today.</p>
+                    </div>
+                    <span class="today-badge">TODAY</span>
+                </div>
+                <div class="hour-grid" id="hour-grid"></div>
+
+                <div class="consult-summary">
+                    <div>
+                        <small>Selected consultation</small>
+                        <strong id="consult-selected-summary">Choose a time</strong>
+                    </div>
+                    <div class="consult-price">
+                        <small>Consultation fee</small>
+                        <strong id="consult-fee">₹0</strong>
+                    </div>
+                </div>
+
+                <button class="confirm-consult" id="confirm-consult" onclick="confirmConsultation()" disabled>
+                    Book Consultation →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+    <aside class="cart" id="cart">
+        <div class="cart-header">
+            <div>
+                <small>SANJEEVANI STORE</small>
+                <h2>Your Cart</h2>
+            </div>
+            <button onclick="closeCart()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+            </div>
+            <button class="checkout-button" onclick="checkout()">Continue →</button>
+            <small>Demo store — no real payment is processed.</small>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="emergency-overlay" id="emergency-overlay" onclick="closeEmergencyContacts()"></div>
+    <div class="emergency-modal" id="emergency-modal">
+        <div class="emergency-header">
+            <div>
+                <small>🚨 EMERGENCY CONTACTS</small>
+                <h2>Need Immediate Help?</h2>
+                <p>Contact these numbers for emergency assistance.</p>
+            </div>
+            <button onclick="closeEmergencyContacts()">×</button>
+        </div>
+        <div class="emergency-body">
+            <div class="emergency-contact">
+                <div class="emergency-icon">🚑</div>
+                <div class="emergency-info">
+                    <h3>Ambulance</h3>
+                    <p class="emergency-number">102</p>
+                    <span class="emergency-tag">24/7 Available</span>
+                </div>
+            </div>
+            <div class="emergency-contact">
+                <div class="emergency-icon">🏥</div>
+                <div class="emergency-info">
+                    <h3>Sanjeevani Helpline</h3>
+                    <p class="emergency-number">1800-123-4567</p>
+                    <span class="emergency-tag">Toll Free</span>
+                </div>
+            </div>
+            <div class="emergency-contact">
+                <div class="emergency-icon">👨‍⚕️</div>
+                <div class="emergency-info">
+                    <h3>Doctor On Call</h3>
+                    <p class="emergency-number">+91 98765 43210</p>
+                    <span class="emergency-tag">Available 24/7</span>
+                </div>
+            </div>
+            <div class="emergency-contact">
+                <div class="emergency-icon">💊</div>
+                <div class="emergency-info">
+                    <h3>Pharmacy Delivery</h3>
+                    <p class="emergency-number">+91 87654 32109</p>
+                    <span class="emergency-tag">24/7 Delivery</span>
+                </div>
+            </div>
+            <div class="emergency-contact emergency-hotline">
+                <div class="emergency-icon">📞</div>
+                <div class="emergency-info">
+                    <h3>Emergency Hotline</h3>
+                    <p class="emergency-number">108</p>
+                    <span class="emergency-tag">National Emergency</span>
+                </div>
+            </div>
+        </div>
+        <div class="emergency-footer">
+            <p>⚠️ For medical emergencies, please call <strong>102</strong> (Ambulance) or <strong>108</strong> (National Emergency) immediately.</p>
+            <button onclick="closeEmergencyContacts()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
